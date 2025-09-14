@@ -1,0 +1,218 @@
+/* Default fallback colors (you can override them in global theme later) */
+/* Default (light mode) */
+:root {
+  --accent-color: #007bff;
+  --bg-color: #f5f7fa;
+  --text-color: #222;
+  --card-bg: #ffffff;
+  --border-color: #ddd;
+  --success-color: #28a745;
+  --pending-color: #ffc107;
+  --failed-color: #dc3545;
+}
+
+/* Dark mode overrides */
+body.dark {
+  --accent-color: #66aaff;
+  --bg-color: #1e1e2f;
+  --text-color: #f1f1f1;
+  --card-bg: #2b2b3c;
+  --border-color: #444;
+  --success-color: #28d17c;
+  --pending-color: #ffcc66;
+  --failed-color: #ff6666;
+}
+
+/* ----------------------------
+   General Upload Page Styles
+---------------------------- */
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text-color);
+  margin: 0;
+  padding: 0 20px; /* page margin */
+}
+
+/* ----------------------------
+   Drag & Drop Header
+---------------------------- */
+.upload-header {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: var(--text-color);
+}
+
+/* ----------------------------
+   Drag & Drop Area
+---------------------------- */
+.upload-dropzone {
+  border: 2px dashed #999;
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s;
+  margin: 0 auto 20px auto;
+  max-width: 900px;
+}
+
+.upload-dropzone p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text-color);
+}
+
+.upload-dropzone.dragover {
+  background-color: #f0f0f0;
+  border-color: #333;
+}
+
+/* ----------------------------
+   File List Wrapper (horizontal scroll)
+---------------------------- */
+.files-list-wrapper {
+  overflow-x: auto; /* horizontal scroll */
+  display: block; /* not centered */
+  margin-bottom: 40px; /* space below wrapper */
+  padding: 0 10px 20px 10px; /* extra bottom padding for scrollbar */
+  box-sizing: border-box; /* include padding in width */
+}
+
+/* ----------------------------
+   File List Table
+---------------------------- */
+.files-list {
+  display: grid;
+  grid-auto-rows: min-content;
+  gap: 8px;
+  width: max-content; /* table width based on content, allows scroll */
+  min-width: 100%; /* table at least full viewport width */
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr 2fr;
+}
+
+/* Column header row */
+.file-row.header {
+  font-weight: bold;
+  display: contents;
+}
+
+.file-row.header > div {
+  padding: 8px;
+  border-bottom: 3px solid #555;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+/* File rows */
+.file-row {
+  display: contents;
+}
+
+.file-row > div {
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+/* Status Box */
+.file-status {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Center "Actions" header */
+.file-actions {
+  text-align: center;
+}
+
+.actions-header-text {
+  text-align: center;
+  width: 100%;
+  display: block;
+}
+
+/* Status Colors */
+.file-status.success {
+  background-color: #4caf4f75;
+  color: white;
+}
+.file-status.pending {
+  background-color: #ff980075;
+  color: white;
+}
+.file-status.failed {
+  background-color: #f4433675;
+  color: white;
+}
+
+/* Actions Column */
+.file-actions {
+  display: flex;
+  gap: 16px; /* spacing between buttons */
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.file-actions button {
+  flex: 1; /* equal width for buttons */
+  max-width: 120px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background-color: #2196f3;
+  color: white;
+  transition: background-color 0.2s;
+}
+
+.file-actions button:hover {
+  background-color: #1976d2;
+}
+
+/* No files message */
+.no-files {
+  text-align: center;
+  color: #777;
+  font-size: 0.95rem;
+  margin: 20px 0;
+}
+
+/* Scrollbar Styling */
+.files-list-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+.files-list-wrapper::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 3px;
+}
+
+/* ----------------------------
+   Responsive adjustments
+---------------------------- */
+@media (max-width: 768px) {
+  .upload-dropzone {
+    padding: 30px 10px;
+  }
+
+  .files-list {
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr 2fr; /* same as desktop */
+    min-width: 600px; /* force horizontal scroll if needed */
+  }
+}
+
+@media (max-width: 480px) {
+  .files-list {
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr 2fr;
+    min-width: 500px; /* ensure scroll if table wider than viewport */
+    width: max-content; /* table width based on content */
+  }
+}

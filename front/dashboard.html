@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+  </head>
+  <body>
+    <h2 class="dashboard-header">Wellcome to Insighthub</h2>
+
+    <div class="dashboard-container">
+      <!-- LEFT SIDE: Cards + Chart -->
+      <div class="left-side">
+        <!-- Cards placeholder -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p class="stat-title">Uploads (7 days)</p>
+            <p class="stat-number" id="stat-uploads">0</p>
+            <div class="stat-sep"><hr /></div>
+            <p class="stat-updated" id="stat-uploads-updated">Updated: -</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-title">Online Users Today</p>
+            <p class="stat-number" id="stat-online">0</p>
+            <div class="stat-sep"><hr /></div>
+            <p class="stat-updated" id="stat-online-updated">Updated: -</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-title">Searches (7 days)</p>
+            <p class="stat-number" id="stat-searches">0</p>
+            <div class="stat-sep"><hr /></div>
+            <p class="stat-updated" id="stat-searches-updated">Updated: -</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-title">Search Success Rate</p>
+            <p class="stat-number" id="stat-success-rate">0%</p>
+            <div class="stat-sep"><hr /></div>
+            <p class="stat-updated" id="stat-success-updated">Updated: -</p>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-card">
+          <canvas id="activityChart" width="400" height="250"></canvas>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: Tables -->
+      <div class="right-side">
+        <!-- Users Table -->
+        <div class="table-wrapper">
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Last Active</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Recent Searches Table -->
+        <div class="table-wrapper">
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Search</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="searches-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

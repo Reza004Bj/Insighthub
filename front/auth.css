@@ -1,0 +1,45 @@
+/* Darker glassmorphism */
+.glass-card {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 60px rgba(0, 0, 0, 0.6);
+}
+
+.dark-glass {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.transition-all-300 {
+  transition: all 0.3s ease;
+}
+
+.transition-all-500 {
+  transition: all 0.5s ease;
+}
+
+.overlay-transition {
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fade-500 {
+  transition: opacity 0.5s ease;
+}
+
+.image-top-text {
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65), 0 6px 24px rgba(0, 0, 0, 0.6);
+}
+
+.overlay-panel,
+.overlay-panel * {
+  pointer-events: none;
+}
+
+.frosted {
+  filter: blur(4px);
+  opacity: 0.7;
+}

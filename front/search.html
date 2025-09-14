@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search</title>
+    <link rel="stylesheet" href="search.css" />
+  </head>
+  <body>
+    <h2 class="search-header">Search Files</h2>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search by title or content..."
+      />
+      <button id="search-btn">Search</button>
+    </div>
+
+    <div class="filters-box">
+      <div class="filter-item">
+        <label>
+          Owner:
+          <input type="text" id="filter-owner" placeholder="Enter owner name" />
+        </label>
+      </div>
+      <div class="filter-divider"></div>
+      <div class="filter-item">
+        <label>
+          Upload Time:
+          <input type="date" id="filter-start" /> -
+          <input type="date" id="filter-end" />
+        </label>
+      </div>
+    </div>
+
+    <div class="results-container">
+      <div class="results-header">
+        <h3>Results</h3>
+        <select id="sort-select">
+          <option value="relevance">Sort by Relevance</option>
+          <option value="title">Sort by Title</option>
+          <option value="date-newest">Newest First</option>
+          <option value="date-oldest">Oldest First</option>
+        </select>
+      </div>
+
+      <div class="results-box">
+        <div id="search-results" class="search-results">
+          <p class="no-results">No results found</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
